@@ -4,11 +4,415 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>派派學院 知識庫</title>
-<meta http-equiv="refresh" content="0; url=https://claude.ai/artifact/3KSzjvdLTnRtUicD1up2Cr">
-<link rel="canonical" href="https://claude.ai/artifact/3KSzjvdLTnRtUicD1up2Cr">
+<meta name="claude:search" content="派派學院是甜點品牌內部的自學知識庫網站, 給門市夥伴與工作室夥伴使用。可依職務走學習路徑, 瀏覽課程, 完成小測驗取得徽章與結業證書, 並查詢產品, 門市資訊與常見客人問答。草莓紅與白色為主的線上學習平台, 類似企業 e-learning 或新人培訓教材。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f12);--ink:light-dark(#2a1418,#fbeef0);--soft:light-dark(#fff1f3,#2a171c);--line:light-dark(#f2d3d8,#4a2a31);--red:#d7263d;--red2:light-dark(#b01c31,#ff6b7f);--leaf:light-dark(#2f8f4e,#5fd187);--mut:light-dark(#7a5a60,#c9a9af)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em}h2{font-size:clamp(24px,4vw,34px);font-weight:900}
+button,input,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:700}
+.btn.o{background:transparent;color:var(--red2)}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body style="font-family:system-ui,sans-serif;text-align:center;padding:60px 20px">
-<p>正在前往派派學院 知識庫…</p>
-<p><a href="https://claude.ai/artifact/3KSzjvdLTnRtUicD1up2Cr">如果沒有自動跳轉, 請點這裡</a></p>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--red);color:#fff}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;font-weight:500}
+nav a.on{background:#fff;color:var(--red)}
+</style>
+<header><div class="wrap">
+<a class="logo" href="#home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 10c8 0 13 6 13 13 0 8-7 14-13 14S7 31 7 23c0-7 5-13 13-13z" fill="#fff"/><path d="M14 8c3 1 4 3 6 3s3-2 6-3c-1 3-3 5-6 5s-5-2-6-5z" fill="#7ed39a"/><g fill="#d7263d"><circle cx="15" cy="20" r="1.3"/><circle cx="22" cy="18" r="1.3"/><circle cx="27" cy="23" r="1.3"/><circle cx="18" cy="27" r="1.3"/><circle cx="24" cy="30" r="1.3"/></g></svg>派派學院</a>
+<nav id="nav">
+<a href="#home">首頁</a><a href="#courses">課程</a><a href="#lookup">速查</a><a href="#faq">客人問答</a><a href="#me">我的學習</a>
+</nav>
+</div></header>
+
+<main id="view-home" class="view">
+<style>
+.hero{background:var(--red);color:#fff;padding:28px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(32px,5.5vw,52px);font-weight:900;line-height:1.08}
+.hero p{max-width:34em;opacity:.95}
+.search{display:flex;gap:8px;margin:18px 0 10px;background:#fff;border-radius:999px;padding:5px}
+.search input{flex:1;border:0;background:transparent;padding:0 14px;color:#2a1418;outline:none;min-height:44px}
+.search .btn{background:#2a1418;border-color:#2a1418}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;padding:6px 12px;min-height:36px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.role{background:#fff;color:#2a1418;border:3px solid transparent;border-radius:18px;padding:14px;text-align:left}
+.role.on{border-color:#2a1418}
+.role b{display:block;font-size:18px}.role small{color:#7a5a60}
+.art{position:relative}
+.art svg{width:100%;height:auto;display:block}
+.ring{position:absolute;right:4%;bottom:4%;background:#fff;color:#2a1418;border-radius:20px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.ring strong{font-size:28px;font-weight:900;color:#d7263d}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:420px;margin:0 auto}}
+</style>
+<section class="hero"><div class="wrap">
+<div>
+<h1>每天 10 分鐘, 把派派的好味道說得更好</h1>
+<p>門市夥伴與平鎮工作室的自學基地。依職務走學習路徑, 讀完小課程, 做完測驗拿徽章, 遇到客人問題隨時速查。</p>
+<form class="search" id="sform"><input id="q" placeholder="搜尋課程, 產品, 客人問題…" aria-label="搜尋"><button class="btn">搜尋</button></form>
+<div class="tags" id="hot"></div>
+<div class="roles" id="roles"></div>
+</div>
+<div class="art">
+<svg viewBox="0 0 400 340" aria-hidden="true">
+<ellipse cx="200" cy="300" rx="170" ry="22" fill="rgba(0,0,0,.18)"/>
+<path d="M50 230h300l-18 60H68z" fill="#f6c27a"/><path d="M50 230h300v-14H50z" fill="#e9a54f"/>
+<path d="M62 216c0-50 60-86 138-86s138 36 138 86z" fill="#fff3d6"/>
+<path d="M62 216c0-18 15-30 30-24 10-16 28-14 36-2 10-14 30-14 40 0 10-14 30-14 40 0 10-14 30-14 40 0 10-12 26-14 36 2 15-6 30 6 30 24z" fill="#fff"/>
+<g id="berries"></g>
+<path d="M200 60c22 0 40 18 40 40 0 26-22 46-40 46s-40-20-40-46c0-22 18-40 40-40z" fill="#ff4a60"/>
+<path d="M180 58c8 4 12 8 20 8s12-4 20-8c-2 10-10 16-20 16s-18-6-20-16z" fill="#3fae64"/><rect x="198" y="44" width="4" height="16" rx="2" fill="#3fae64"/>
+<g fill="#ffe08a"><circle cx="188" cy="92" r="2.4"/><circle cx="206" cy="84" r="2.4"/><circle cx="214" cy="104" r="2.4"/><circle cx="194" cy="116" r="2.4"/><circle cx="210" cy="126" r="2.4"/></g>
+</svg>
+<div class="ring"><svg width="54" height="54" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#f2d3d8" stroke-width="5"/><circle id="ringArc" cx="18" cy="18" r="15" fill="none" stroke="#d7263d" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100" transform="rotate(-90 18 18)"/></svg><div><small>我的進度</small><br><strong id="ringPct">0%</strong></div></div>
+</div>
+</div></section>
+
+<style>
+.sec{padding:40px 0}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.step{border:2px solid var(--line);border-radius:18px;padding:16px;background:var(--bg);text-align:left;color:var(--ink);position:relative}
+.step.done{border-color:var(--leaf)}
+.step .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--red2);font-weight:900;margin-bottom:6px}
+.step.done .n{background:var(--leaf);color:#fff}
+.step b{display:block}.step small{color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+</style>
+<section class="sec"><div class="wrap">
+<h2 id="pathTitle">學習路徑</h2>
+<p class="note" id="pathNote"></p>
+<div class="path" id="path"></div>
+</div></section>
+
+<style>
+.band{background:var(--soft);padding:40px 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.stat{background:var(--bg);border-radius:18px;padding:16px}
+.stat strong{font-size:34px;font-weight:900;color:var(--red2);display:block;line-height:1.1}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band"><div class="wrap">
+<div class="stats" id="stats"></div>
+<h2>繼續學習</h2>
+<div class="grid" id="cont"></div>
+</div></section>
+</main>
+
+<main id="view-courses" class="view" hidden>
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{border-radius:20px;background:var(--bg);border:1.5px solid var(--line);overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;color:var(--ink)}
+.card .top{height:92px;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;color:#fff;font-weight:700}
+.card .bd{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:18px;margin:0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:auto}.bar i{display:block;height:100%;background:var(--leaf)}
+.tag{font-size:12px;background:rgba(255,255,255,.25);padding:2px 8px;border-radius:999px}
+</style>
+<section class="sec"><div class="wrap">
+<h2>全部課程</h2>
+<p class="note">課程內容為範本, 製作與食安 SOP 請由主管依公司實際規範修改後再上線。</p>
+<div class="filters" id="cats"></div>
+<div class="grid" id="list"></div>
+</div></section>
+</main>
+
+<main id="view-lookup" class="view" hidden>
+<style>
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:14px;color:var(--mut)}
+.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:28px}
+.store{background:var(--soft);border-radius:20px;padding:18px}
+.store b{font-size:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mut)}}
+</style>
+<section class="sec"><div class="wrap">
+<h2>產品速查</h2>
+<div class="filters"><input id="pq" class="chip" style="min-width:240px" placeholder="輸入品名…" aria-label="品名搜尋"></div>
+<table class="stack"><thead><tr><th>品項</th><th>系列</th><th>價格 (NT$)</th><th>取貨</th><th>介紹重點</th></tr></thead><tbody id="ptab"></tbody></table>
+<p class="note">品項與價格取自官網 2026/12 草莓季頁面, 調價時請同步更新。介紹重點為範本話術。</p>
+<div class="stores" id="stores"></div>
+</div></section>
+</main>
+
+<main id="view-faq" class="view" hidden>
+<style>
+details{border:1.5px solid var(--line);border-radius:16px;padding:0 16px;margin-bottom:10px;background:var(--bg)}
+summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details[open]{border-color:var(--red)}
+.say{background:var(--soft);border-radius:12px;padding:12px;margin:4px 0 14px}
+.copy{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+</style>
+<section class="sec"><div class="wrap" style="max-width:860px">
+<h2>客人常見問題 + 標準回覆</h2>
+<p class="note">按 "複製" 可直接貼到 LINE 回覆客人。範本話術, 請依實際規定調整。</p>
+<div class="filters" id="fcats"></div>
+<div id="flist"></div>
+</div></section>
+</main>
+
+<main id="view-me" class="view" hidden>
+<style>
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.badge{border-radius:18px;padding:14px 8px;text-align:center;background:var(--soft);font-size:13px;opacity:.45}
+.badge.got{opacity:1;background:var(--bg);border:2px solid var(--leaf)}
+.badge .ic{font-size:26px;font-weight:900;color:var(--red2);display:block}
+.cert{border:6px double var(--red);border-radius:16px;padding:28px;text-align:center;background:var(--bg)}
+.cert h3{font-size:30px;font-weight:900;color:var(--red2)}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field input,.field select,textarea{min-height:44px;border-radius:12px;border:1.5px solid var(--line);padding:8px 12px;background:var(--bg);color:var(--ink)}
+@media(max-width:800px){.me{grid-template-columns:1fr}}
+</style>
+<section class="sec"><div class="wrap">
+<h2>我的學習</h2>
+<div class="me">
+<div>
+<div class="field"><label for="uname">姓名</label><input id="uname" placeholder="輸入你的名字"></div>
+<div class="field"><label for="ustore">單位</label><select id="ustore"><option>中壢門市</option><option>青埔門市</option><option>平鎮工作室</option></select></div>
+<h3 style="margin-top:20px">我的徽章</h3>
+<div class="badges" id="badges"></div>
+<h3 style="margin-top:24px">課程許願池</h3>
+<textarea id="wish" rows="3" style="width:100%" placeholder="想學什麼? 例: 鹹派加熱說明, 公仔蛋糕報價"></textarea>
+<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="wishBtn">複製許願內容</button><button class="btn o" id="reset">重設我的進度</button></div>
+<p class="note">進度只存在這台裝置的瀏覽器, 換手機需重新記錄。複製後可貼到 LINE 群組給主管。</p>
+</div>
+<div>
+<div class="cert" id="cert"></div>
+<div style="text-align:center;margin-top:10px"><button class="btn o" id="certCopy">複製結業紀錄</button></div>
+</div>
+</div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--ink);color:var(--bg);padding:28px 0;margin-top:20px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer a{color:inherit}
+</style>
+<footer><div class="wrap"><div><b>派派學院</b> · PIEPAI 派派 Café 內部知識庫</div><div>官網 <a href="https://piepai.tw/">piepai.tw</a></div></div></footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,5,8,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+.modal[hidden]{display:none}
+.box{background:var(--bg);color:var(--ink);border-radius:22px;width:min(980px,100%);max-height:94vh;display:grid;grid-template-columns:260px minmax(0,1fr);overflow:hidden}
+.side{background:var(--soft);padding:18px;overflow:auto}
+.side button{display:flex;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:10px;border-radius:12px;min-height:44px;align-items:center}
+.side button.on{background:var(--bg);font-weight:700}
+.side .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:12px;color:#fff}
+.side .ck.y{background:var(--leaf);border-color:var(--leaf)}
+.main{padding:24px;overflow:auto;position:relative}
+.main ul,.main ol{padding-left:1.3em}.main li{margin:4px 0}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px}
+.tip{border-left:4px solid var(--leaf);background:var(--soft);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;margin:6px 0;min-height:48px}
+.opt.ok{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 14%,var(--bg))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.foot{display:flex;justify-content:space-between;gap:8px;margin-top:22px;flex-wrap:wrap}
+@media(max-width:720px){.box{grid-template-columns:1fr;max-height:96vh;overflow:auto}.side{display:flex;overflow-x:auto;gap:4px;padding:10px}.side h3{display:none}.side button{flex:none;width:auto}.main{overflow:visible}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:60;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="box"><div class="side" id="side"></div><div class="main" id="mainc"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const CATS={brand:["品牌認識","#d7263d"],product:["產品知識","#e2557a"],service:["門市服務","#2f8f4e"],order:["訂單與客製","#8a4fd1"],kitchen:["製作 SOP","#c0702a"],safety:["食安衛生","#1f7a8c"],ship:["包裝出貨","#5a6b7a"]};
+const C=[
+{id:"b1",cat:"brand",t:"派派的故事",min:8,roles:["store","studio"],lessons:[
+["從彩虹派開始","<p>派派 Café 由創辦人 Alicia 創立。她結束多年的服飾生意後自學甜點, 2016 年 4 月做出第一個彩虹派, 品牌由此開始, 2026 年邁入十週年。</p><div class='tip'>跟客人聊天時可以說: \"我們是從一個彩虹派開始的在地甜點店, 今年剛好十週年。\"</div>"],
+["我們的蛋糕會說話","<p>品牌主題語是 <b>\"我們的蛋糕會說話\"</b>。意思是每顆蛋糕都替客人說出心意: 生日, 求婚, 謝謝, 紀念日。</p><ul><li>客製化造型蛋糕是我們的強項</li><li>風格從 \"簡約風\" 到 \"浮誇系\" 都能做</li><li>也提供奶素選項</li></ul>"],
+["我們的據點","<ul><li><b>中壢門市</b>: 桃園市中壢區莒光路 89 號, 11:00–20:00</li><li><b>青埔門市</b>: 桃園市大園區領航北路三段 215 號, 11:00–20:00</li><li><b>平鎮工作室</b>: 桃園市平鎮區新光路三段 183 號, 製作與出貨後勤。<b>客人取貨須事先預約</b></li></ul>"]],
+quiz:[["客人要到平鎮工作室取貨, 需要?",["直接過去就好","事先預約","只能宅配"],1],["派派的第一個作品是?",["草莓塔","彩虹派","巴斯克蛋糕"],1],["品牌主題語是?",["我們的蛋糕會說話","甜蜜每一天","手作最好吃"],0],["派派創立於哪一年?",["2012","2016","2020"],1]]},
+{id:"p1",cat:"product",t:"草莓季商品全攻略",min:12,roles:["store","studio"],lessons:[
+["草莓季主力商品","<ul><li>草莓聖誕樹 1,480–1,880</li><li>超級草莓 2,800</li><li>巧克力草莓派 2,000</li><li>草莓之丘 1,080–2,000</li><li>草莓卡士達 / 草莓香緹 980–1,760</li><li>經典莓蛋糕 880–1,760</li><li>草莓小塔 480</li></ul><div class='tip'>草莓季商品官網皆標示 <b>僅限門市自取</b>。</div>"],
+["卡士達 vs 香緹, 怎麼介紹","<p>客人分不清時, 用口感比較:</p><ul><li><b>卡士達</b>: 蛋香濃, 口感綿密偏扎實</li><li><b>香緹</b>: 鮮奶油打發, 輕盈清爽</li></ul><p>喜歡濃郁推卡士達, 怕膩推香緹。(範本說法, 請依實際配方確認)</p>"],
+["推薦組合","<ol><li>先問用途: 自己吃, 送禮, 聚會人數</li><li>人數多 → 推大尺寸或草莓之丘</li><li>送禮, 拍照 → 草莓聖誕樹, 超級草莓</li><li>一個人嘗鮮 → 草莓小塔</li></ol>"]],
+quiz:[["草莓季商品的取貨方式是?",["可宅配","僅限門市自取","超商取貨"],1],["客人說怕膩, 優先推?",["草莓香緹","草莓卡士達","巧克力草莓派"],0],["一個人想嘗鮮, 推薦?",["超級草莓","草莓小塔","草莓聖誕樹"],1]]},
+{id:"p2",cat:"product",t:"經典派系列與鹹派",min:10,roles:["store","studio"],lessons:[
+["系列總覽","<ul><li>經典派系列 (含鹹派)</li><li>蛋奶素選項</li><li>部分品項可冷凍宅配</li></ul><div class='tip'>客人問 \"可以寄嗎?\" 先確認是否為可宅配品項, 草莓季商品不寄。</div>"],
+["鹹派加熱方式","<ol><li>鹹派表面先噴點水</li><li>解凍</li><li>放進烤箱, <b>180°C 烤約 8 分鐘</b></li></ol><div class='tip'>一定要提醒客人: 每台烤箱溫度不太一樣, 時間請以自家烤箱為準, 可以邊烤邊看。</div>"],
+["素食客人","<p>遇到素食客人: 先確認是 <b>蛋奶素</b> 還是 <b>全素</b>。目前標示的是蛋奶素選項, 全素請誠實告知並請示主管。</p>"]],
+quiz:[["鹹派解凍後的建議烤法?",["220°C 烤 20 分鐘","180°C 烤約 8 分鐘, 以自家烤箱為準","微波爐 3 分鐘"],1],["客人吃全素, 應該?",["直接推蛋奶素品項","誠實說明並請示主管","說都可以吃"],1],["草莓季商品可以宅配嗎?",["可以","不行","看心情"],1]]},
+{id:"s1",cat:"service",t:"門市接待五步驟",min:10,roles:["store"],lessons:[
+["五步驟","<ol><li><b>迎</b>: 3 秒內打招呼, 看著客人</li><li><b>問</b>: 用途, 人數, 預算, 取貨時間</li><li><b>推</b>: 最多推 2–3 款, 說出差異</li><li><b>確</b>: 複誦品項, 數量, 取貨日, 金額</li><li><b>送</b>: 提醒保存方式, 道謝</li></ol>"],
+["複誦的重要","<p>九成的客訴來自資訊沒對齊。結帳前一定複誦:</p><div class='tip'>\"跟您確認, 草莓卡士達 6 吋一顆, 12/24 下午 3 點中壢門市自取, 金額 xxx 元, 對嗎?\"</div>"],
+["交貨提醒","<ul><li>鮮奶油蛋糕請盡快冷藏</li><li>提醒提袋拿底部, 平放</li><li>車上避免日曬, 不要放後車廂</li></ul>"]],
+quiz:[["接待第二步是?",["推薦","詢問需求","結帳"],1],["結帳前一定要做?",["複誦訂單","送試吃","拍照"],0],["蛋糕放車上應避免?",["放後車廂或日曬","平放","開冷氣"],0]]},
+{id:"s2",cat:"service",t:"客訴處理 LAST 法",min:8,roles:["store","studio"],lessons:[
+["LAST","<ul><li><b>L</b>isten 先聽完, 不插話</li><li><b>A</b>pologize 為感受道歉</li><li><b>S</b>olve 提出方案 (權限內)</li><li><b>T</b>hank 謝謝客人告訴我們</li></ul>"],
+["權限與回報","<p>超過權限的退換, 補償: 先記錄 (照片, 訂單編號, 時間), 告訴客人 \"今天內由主管回覆您\", 並立即回報群組。</p>"]],
+quiz:[["LAST 的 A 是?",["Apologize","Answer","Ask"],0],["超出權限時?",["直接拒絕","記錄並承諾回覆時間, 回報主管","先答應再說"],1]]},
+{id:"o1",cat:"order",t:"客製蛋糕接單流程",min:12,roles:["store"],lessons:[
+["要問清楚的 8 件事","<ol><li>取貨日期, 時間, 門市</li><li>尺寸 / 人數</li><li>風格: 水果, 浮誇系, 雙層, 簡約風, 公仔</li><li>口味</li><li>字卡內容 (逐字確認)</li><li>參考圖</li><li>過敏 / 素食</li><li>聯絡電話</li></ol>"],
+["付款與時程","<p><b>客製蛋糕下單時須一次付清全額, 不收訂金。</b>確認款項付清, 訂單才算成立。</p><p>最晚接單天數, 修改期限請依公司規定填寫: ______</p><div class='tip'>跟客人說: \"客製蛋糕是一次付清喔, 付款完成就幫您排單。\"</div><div class='tip'>熱門檔期 (聖誕, 情人節, 母親節) 提早提醒客人預訂。</div>"],
+["包場, 外燴, 喜餅","<p>青埔包場, 外燴, 喜餅, 精緻餐盒, 商用小點屬專案詢問, 請留下: 日期, 人數, 預算, 聯絡方式, 轉交負責人。</p>"]],
+quiz:[["客製蛋糕的付款方式?",["先收 50% 訂金","下單時一次付清","取貨時再付"],1],["字卡內容應該?",["大概記一下","逐字確認","讓師傅自由發揮"],1],["包場詢問第一步?",["直接報價","留下需求資料轉交負責人","拒絕"],1]]},
+{id:"k1",cat:"kitchen",t:"工作室開工 / 收工 SOP",min:10,roles:["studio"],lessons:[
+["開工","<ol><li>換穿工作服, 帽子, 口罩</li><li>洗手 (至少 20 秒) 並消毒</li><li>記錄冰箱 / 冷凍庫溫度</li><li>確認當日生產單與取貨時段</li><li>檢查原料效期, 先進先出</li></ol>"],
+["收工","<ol><li>半成品標示品名, 日期, 製作人</li><li>器具清洗消毒, 晾乾</li><li>地面, 檯面清潔</li><li>垃圾分類清運</li><li>關閉設備, 記錄冰箱溫度</li></ol><p class='note'>範本內容, 請依工作室實際 SOP 修改。</p>"]],
+quiz:[["原料使用原則?",["先進先出","後進先出","隨便拿"],0],["半成品標示要寫?",["品名, 日期, 製作人","只寫品名","不用寫"],0]]},
+{id:"k2",cat:"kitchen",t:"生產單與出貨時程",min:8,roles:["studio"],lessons:[
+["看懂生產單","<ul><li>依 <b>取貨時間</b> 排序, 不是下單時間</li><li>客製單另外標色</li><li>字卡, 公仔與成品一起核對</li></ul>"],
+["交接給門市","<ol><li>出貨前拍照留存</li><li>核對品項 / 數量 / 門市</li><li>冷藏運送, 記錄出發時間</li><li>門市簽收回報</li></ol>"]],
+quiz:[["生產排序依據?",["下單時間","取貨時間","價格"],1],["出貨前要?",["拍照留存並核對","直接出","等門市來問"],0]]},
+{id:"f1",cat:"safety",t:"食安衛生基礎",min:10,roles:["store","studio"],lessons:[
+["個人衛生","<ul><li>手部有傷口要包紮並戴手套</li><li>不戴戒指, 手錶, 手環</li><li>生病 (腹瀉, 發燒) 須告知主管, 暫停接觸食品</li></ul>"],
+["冷藏冷凍","<ul><li>冷藏 7°C 以下, 冷凍 -18°C 以下</li><li>每日記錄溫度</li><li>溫度異常立即回報</li></ul>"],
+["過敏原","<p>常見過敏原: 蛋, 奶, 麩質, 堅果。客人詢問時誠實告知成分, 不確定就說 \"我幫您確認\", 不要猜。</p>"]],
+quiz:[["冷藏溫度應在?",["7°C 以下","12°C 以下","室溫"],0],["腹瀉發燒時?",["戴口罩照常上班","告知主管暫停接觸食品","吃藥就好"],1],["不確定過敏原時?",["說應該沒有","說我幫您確認","說都有"],1]]},
+{id:"x1",cat:"ship",t:"冷凍宅配包裝",min:8,roles:["studio"],lessons:[
+["包裝步驟","<ol><li>確認品項為可宅配品項</li><li>完全冷凍後再包裝</li><li>保冷袋 + 保冷劑, 空隙填滿</li><li>外箱貼 \"冷凍\" \"易碎\" 標籤</li><li>附保存與解凍說明卡</li></ol>"],
+["出貨紀錄","<p>記錄: 訂單編號, 寄出日期, 物流單號, 包裝人。客人詢問可快速查詢。</p>"]],
+quiz:[["包裝前產品要?",["完全冷凍","剛出爐","常溫"],0],["外箱要貼?",["冷凍與易碎標籤","不用貼","只貼地址"],0]]}
+];
+const PATHS={store:{t:"門市夥伴學習路徑",n:"建議新人第一週完成, 每天 1–2 堂",ids:["b1","p1","s1","o1","p2","s2","f1"]},studio:{t:"平鎮工作室學習路徑",n:"建議新人第一週完成, 開工前先讀食安",ids:["b1","f1","k1","k2","x1","p1","s2"]}};
+const PRODUCTS=[["草莓聖誕樹","草莓季","1,480–1,880","僅門市自取","節慶造型, 送禮拍照首選"],["超級草莓","草莓季","2,800","僅門市自取","大份量, 聚會焦點"],["巧克力草莓派","草莓季","2,000","僅門市自取","巧克力控 + 草莓"],["草莓之丘","草莓季","1,080–2,000","僅門市自取","堆滿草莓, 視覺系"],["草莓卡士達","草莓季","980–1,760","僅門市自取","濃郁蛋香"],["草莓香緹","草莓季","980–1,760","僅門市自取","輕盈不膩"],["經典莓蛋糕","草莓季","880–1,760","僅門市自取","入門款, 價格親民"],["草莓小塔","草莓季","480","僅門市自取","一人嘗鮮"]];
+const STORES=[["中壢門市","桃園市中壢區莒光路 89 號","11:00–20:00","03-416-2546"],["青埔門市","桃園市大園區領航北路三段 215 號","11:00–20:00","0911-567-927"],["平鎮工作室","桃園市平鎮區新光路三段 183 號","取貨須事先預約","請洽客服專線"],["客服專線","LINE / 電話客服","10:00–17:00 (官網標示不一, 請確認)","0910-791-851"]];
+const FAQ=[
+["取貨","草莓蛋糕可以宅配嗎?","您好, 草莓季商品因為新鮮草莓怕碰撞, 目前僅限門市自取喔, 中壢和青埔門市都可以取貨。需要宅配的話可以參考我們的冷凍宅配甜點。"],
+["取貨","可以到平鎮工作室取貨嗎?","可以的, 平鎮工作室在桃園市平鎮區新光路三段 183 號, 不過取貨需要事先預約喔。請告訴我您想取貨的日期和時間, 我幫您安排。"],
+["取貨","可以請別人代取嗎?","可以的, 取貨時報上訂購人姓名與電話末三碼即可, 方便的話也請先告訴我們代取人姓名。"],
+["產品","鹹派要怎麼加熱?","鹹派可以先在表面噴點水, 解凍後用烤箱 180 度烤約 8 分鐘。每台烤箱稍有不同, 時間請以您家的烤箱為準, 可以邊烤邊看喔。"],
+["產品","有素食的嗎?","我們有蛋奶素的選項, 請問您是蛋奶素還是全素呢? 我幫您確認適合的品項。"],
+["產品","蛋糕可以放多久?","鮮奶油與草莓類蛋糕建議當天食用完畢, 帶回家請盡快冷藏。(保存天數請依公司規定修改)"],
+["客製","客製蛋糕要提早多久訂?","客製蛋糕需要時間設計與製作, 建議提早 ___ 天預訂, 熱門節日請再提早喔。我先幫您記下日期與需求?"],
+["客製","客製蛋糕可以先付訂金嗎?","不好意思, 客製蛋糕是下單時一次付清全額喔, 付款完成後我們就幫您排單製作。"],
+["客製","可以做公仔或雙層嗎?","可以的, 我們有水果, 浮誇系, 雙層, 簡約風和公仔等風格。方便提供參考圖, 人數和取貨日期, 我們評估後回覆報價。"],
+["客訴","蛋糕帶回家壞掉了","非常抱歉讓您有不好的體驗。方便提供照片, 訂單資訊和購買時間嗎? 我們今天內由主管跟您聯繫處理。"],
+["其他","有包場或外燴服務嗎?","有的, 青埔門市可包場, 也提供外燴, 精緻餐盒和商用小點。請留下日期, 人數和預算, 我們請專人跟您聯繫。"]];
+const BADGES=[["初心者","完成 1 堂課",s=>s.n>=1],["派派通","完成品牌課",s=>s.d.b1],["草莓達人","草莓季測驗滿分",s=>s.full.p1],["服務之星","完成 2 堂門市服務",s=>["s1","s2"].every(i=>s.d[i])],["食安守門員","通過食安測驗",s=>s.d.f1],["工作室職人","完成 2 堂製作 SOP",s=>["k1","k2"].every(i=>s.d[i])],["半程","完成一半課程",s=>s.n>=C.length/2],["全勤學霸","完成全部課程",s=>s.n>=C.length]];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={role:"store",read:{},done:{},score:{},name:"",store:"中壢門市",cat:"all",fcat:"全部",wish:""};
+const KEY="piepai-academy-v1";
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)};
+const copy=async(txt)=>{try{await navigator.clipboard.writeText(txt);toast("已複製")}catch(e){toast("無法複製, 請手動選取")}};
+const prog=c=>{const r=S.read[c.id]||[];return S.done[c.id]?100:Math.round(r.length/(c.lessons.length+1)*100)};
+const stat=()=>{const n=C.filter(c=>S.done[c.id]).length;const full={};C.forEach(c=>{if(S.score[c.id]===c.quiz.length)full[c.id]=1});return{n,d:S.done,full}};
+
+function card(c){const [cn,col]=CATS[c.cat];const p=prog(c);
+return `<button class="card" data-open="${c.id}"><div class="top" style="background:${col}"><span class="tag">${cn}</span><span>${S.done[c.id]?"已完成":""}</span></div><div class="bd"><h3>${c.t}</h3><div class="meta"><span>${c.lessons.length} 單元 + 測驗</span><span>約 ${c.min} 分鐘</span><span>${c.roles.map(r=>r=="store"?"門市":"工作室").join(" / ")}</span></div><div class="bar"><i style="width:${p}%"></i></div></div></button>`}
+
+function renderHome(){
+$("roles").innerHTML=[["store","我是門市夥伴","中壢 / 青埔"],["studio","我是工作室夥伴","平鎮工作室"]].map(([k,a,b])=>`<button class="role ${S.role==k?"on":""}" data-role="${k}"><b>${a}</b><small>${b}</small></button>`).join("");
+$("hot").innerHTML=["草莓","客製","素食","宅配","客訴","冷藏"].map(t=>`<button data-hot="${t}">#${t}</button>`).join("");
+const P=PATHS[S.role];$("pathTitle").textContent=P.t;$("pathNote").textContent=P.n;
+$("path").innerHTML=P.ids.map((id,i)=>{const c=C.find(x=>x.id==id);return `<button class="step ${S.done[id]?"done":""}" data-open="${id}"><span class="n">${S.done[id]?"✓":i+1}</span><b>${c.t}</b><small>${CATS[c.cat][0]} · ${c.min} 分鐘</small></button>`}).join("");
+const st=stat(),mins=C.filter(c=>S.done[c.id]).reduce((a,c)=>a+c.min,0),pd=P.ids.filter(i=>S.done[i]).length;
+const pct=Math.round(pd/P.ids.length*100);$("ringPct").textContent=pct+"%";$("ringArc").setAttribute("stroke-dasharray",pct+" 100");
+$("stats").innerHTML=[[`${pd}/${P.ids.length}`,"路徑完成"],[st.n,"已完成課程"],[mins,"累積學習分鐘"],[BADGES.filter(b=>b[2](st)).length,"取得徽章"]].map(([a,b])=>`<div class="stat"><strong>${a}</strong>${b}</div>`).join("");
+const next=P.ids.map(i=>C.find(c=>c.id==i)).filter(c=>!S.done[c.id]).slice(0,3);
+$("cont").innerHTML=next.length?next.map(card).join(""):"<p>路徑全部完成, 太棒了! 到 \"我的學習\" 看你的結業證書。</p>";
+}
+function renderCourses(){
+$("cats").innerHTML=[["all","全部"],...Object.entries(CATS).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button class="chip ${S.cat==k?"on":""}" data-cat="${k}">${n}</button>`).join("");
+const q=($("q").value||"").trim();
+const L=C.filter(c=>(S.cat=="all"||c.cat==S.cat)&&(!q||(c.t+c.lessons.map(l=>l.join("")).join("")).includes(q)));
+$("list").innerHTML=(q?`<p style="grid-column:1/-1">搜尋 "${esc(q)}": ${L.length} 堂課 <button class="chip" data-clear>清除</button></p>`:"")+L.map(card).join("");
+}
+function renderLookup(){
+const q=$("pq").value.trim();
+$("ptab").innerHTML=PRODUCTS.filter(p=>!q||p[0].includes(q)).map(p=>`<tr>${p.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("");
+$("stores").innerHTML=STORES.map(s=>`<div class="store"><b>${s[0]}</b><p>${s[1]}<br>${s[2]}<br>電話 ${s[3]}</p><button class="copy" data-copy="${esc(s[0]+" "+s[1]+" "+s[2]+" 電話 "+s[3])}">複製資訊</button></div>`).join("");
+}
+function renderFaq(){
+const cats=["全部",...new Set(FAQ.map(f=>f[0]))];
+$("fcats").innerHTML=cats.map(c=>`<button class="chip ${S.fcat==c?"on":""}" data-fcat="${c}">${c}</button>`).join("");
+$("flist").innerHTML=FAQ.filter(f=>S.fcat=="全部"||f[0]==S.fcat).map(f=>`<details><summary>${f[1]}</summary><div class="say">${f[2]}</div><button class="copy" data-copy="${esc(f[2])}" style="margin-bottom:14px">複製回覆</button></details>`).join("");
+}
+function renderMe(){
+$("uname").value=S.name;$("ustore").value=S.store;$("wish").value=S.wish||"";
+const st=stat();
+$("badges").innerHTML=BADGES.map(b=>`<div class="badge ${b[2](st)?"got":""}"><span class="ic">${b[2](st)?"★":"☆"}</span><b>${b[0]}</b><br>${b[1]}</div>`).join("");
+const P=PATHS[S.role],ok=P.ids.every(i=>S.done[i]);
+$("cert").innerHTML=ok?`<p>派派學院</p><h3>結業證書</h3><p style="font-size:22px;font-weight:700">${esc(S.name||"(請輸入姓名)")}</p><p>${esc(S.store)}<br>已完成「${P.t}」全部 ${P.ids.length} 堂課程</p><p class="note">${new Date().toLocaleDateString("zh-TW")}</p>`:`<h3>結業證書</h3><p>完成「${P.t}」後解鎖</p><p style="font-size:40px;font-weight:900;color:var(--red2)">${P.ids.filter(i=>S.done[i]).length} / ${P.ids.length}</p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#home">繼續學習</a>`;
+}
+
+let cur=null,li=0;
+function openC(id){cur=C.find(c=>c.id==id);li=0;const r=S.read[id]||[];const f=cur.lessons.findIndex((_,i)=>!r.includes(i));li=f<0?cur.lessons.length:f;$("modal").hidden=false;drawM()}
+function drawM(){
+const r=S.read[cur.id]||[];
+$("side").innerHTML=`<h3>${cur.t}</h3>`+cur.lessons.map((l,i)=>`<button class="${li==i?"on":""}" data-li="${i}"><span class="ck ${r.includes(i)?"y":""}">${r.includes(i)?"✓":""}</span>${l[0]}</button>`).join("")+`<button class="${li==cur.lessons.length?"on":""}" data-li="${cur.lessons.length}"><span class="ck ${S.done[cur.id]?"y":""}">${S.done[cur.id]?"✓":""}</span>小測驗</button>`;
+const m=$("mainc");
+if(li<cur.lessons.length){const l=cur.lessons[li];
+m.innerHTML=`<button class="x" data-close aria-label="關閉">×</button><p class="note">${CATS[cur.cat][0]} · 單元 ${li+1}/${cur.lessons.length}</p><h2>${l[0]}</h2>${l[1]}<div class="foot"><button class="btn o" data-li="${Math.max(0,li-1)}" ${li?"":"disabled"}>上一單元</button><button class="btn" data-next>讀完了, 下一步</button></div>`;
+}else{
+m.innerHTML=`<button class="x" data-close aria-label="關閉">×</button><p class="note">答對 ${Math.ceil(cur.quiz.length*.66)} 題以上即完成課程</p><h2>小測驗</h2>`+cur.quiz.map((q,qi)=>`<div data-q="${qi}"><p><b>${qi+1}. ${q[0]}</b></p>${q[1].map((o,oi)=>`<button class="opt" data-a="${qi}-${oi}">${o}</button>`).join("")}</div>`).join("")+`<div class="foot"><span id="qres"></span><button class="btn" data-submit>交卷</button></div>`;
+ans={};
+}
+m.scrollTop=0;
+}
+let ans={};
+function submit(){
+if(Object.keys(ans).length<cur.quiz.length){toast("還有題目沒作答");return}
+let sc=0;cur.quiz.forEach((q,qi)=>{const ok=ans[qi]==q[2];if(ok)sc++;document.querySelectorAll(`[data-a^="${qi}-"]`).forEach(b=>{const oi=+b.dataset.a.split("-")[1];b.classList.remove("on");if(oi==q[2])b.classList.add("ok");else if(oi==ans[qi])b.classList.add("no");b.disabled=true})});
+S.score[cur.id]=Math.max(S.score[cur.id]||0,sc);
+const pass=sc>=Math.ceil(cur.quiz.length*.66);
+if(pass){S.done[cur.id]=1;S.read[cur.id]=cur.lessons.map((_,i)=>i)}
+save();
+$("qres").innerHTML=`<b>${sc}/${cur.quiz.length}</b> ${pass?"通過! 課程完成 🍓":"再複習一下, 可以重考"}`;
+const f=document.querySelector("[data-submit]");f.textContent=pass?"完成":"重考";f.dataset.submit=pass?"done":"retry";
+renderAll();
+}
+
+const views=["home","courses","lookup","faq","me"];
+function route(){let h=location.hash.slice(1);if(!views.includes(h))h="home";views.forEach(v=>$("view-"+v).hidden=v!=h);document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+h));renderAll()}
+function renderAll(){renderHome();renderCourses();renderLookup();renderFaq();renderMe();if(cur&&!$("modal").hidden)drawM2()}
+function drawM2(){const s=$("side");if(s)s.querySelectorAll("[data-li]").forEach(b=>{const i=+b.dataset.li,ck=b.querySelector(".ck"),y=i<cur.lessons.length?(S.read[cur.id]||[]).includes(i):!!S.done[cur.id];ck.classList.toggle("y",y);ck.textContent=y?"✓":""})}
+
+document.addEventListener("click",e=>{
+const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
+if(d.open){openC(d.open)}
+else if(d.role){S.role=d.role;save();renderAll()}
+else if(d.hot){$("q").value=d.hot;location.hash="courses";renderCourses()}
+else if(d.cat){S.cat=d.cat;save();renderCourses()}
+else if("clear" in d){$("q").value="";renderCourses()}
+else if(d.fcat){S.fcat=d.fcat;save();renderFaq()}
+else if(d.copy){copy(d.copy)}
+else if("close" in d){$("modal").hidden=true;cur=null;renderAll()}
+else if(d.li!==undefined){li=+d.li;drawM()}
+else if("next" in d){const r=S.read[cur.id]||(S.read[cur.id]=[]);if(!r.includes(li))r.push(li);save();li++;drawM();renderHome();renderCourses()}
+else if(d.a){const [qi,oi]=d.a.split("-");ans[qi]=+oi;document.querySelectorAll(`[data-a^="${qi}-"]`).forEach(b=>{b.style.borderColor=b==t?"var(--ink)":"";b.style.fontWeight=b==t?"700":""})}
+else if("submit" in d){if(d.submit=="done"){$("modal").hidden=true;cur=null;renderAll()}else if(d.submit=="retry"){drawM()}else submit()}
+});
+$("modal").addEventListener("click",e=>{if(e.target.id=="modal"){$("modal").hidden=true;cur=null}});
+addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("modal").hidden){$("modal").hidden=true;cur=null}});
+$("sform").addEventListener("submit",e=>{e.preventDefault();S.cat="all";location.hash="courses";renderCourses()});
+$("q").addEventListener("input",renderCourses);
+$("pq").addEventListener("input",renderLookup);
+$("uname").addEventListener("input",e=>{S.name=e.target.value;save();renderMe()});
+$("ustore").addEventListener("change",e=>{S.store=e.target.value;save();renderMe()});
+$("wish").addEventListener("input",e=>{S.wish=e.target.value;save()});
+$("wishBtn").addEventListener("click",()=>{const w=$("wish").value.trim();if(!w){toast("先寫下想學的內容");return}copy(`【派派學院 課程許願】${S.name||""} (${S.store}): ${w}`)});
+$("certCopy").addEventListener("click",()=>{const P=PATHS[S.role];const done=C.filter(c=>S.done[c.id]).map(c=>c.t);copy(`【派派學院 學習紀錄】${S.name||"(未填姓名)"} / ${S.store}\n${P.t}: ${P.ids.filter(i=>S.done[i]).length}/${P.ids.length}\n已完成: ${done.join(", ")||"尚無"}\n日期: ${new Date().toLocaleDateString("zh-TW")}`)});
+let armed=0;$("reset").addEventListener("click",e=>{if(!armed){armed=1;e.target.textContent="再按一次確認重設";setTimeout(()=>{armed=0;e.target.textContent="重設我的進度"},3000);return}S.read={};S.done={};S.score={};save();armed=0;e.target.textContent="重設我的進度";renderAll();toast("已重設")});
+addEventListener("hashchange",route);
+window.claude?.hot?.snapshot?.(()=>({q:$("q").value,pq:$("pq").value}));
+const boot=d=>{if(d?.q)$("q").value=d.q;if(d?.pq)$("pq").value=d.pq;route()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
 </body>
 </html>
